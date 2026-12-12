@@ -9,20 +9,32 @@ import Contact from "./components/Contact"
 import Footer from "./components/Footer"
 import WelcomeScreen from "./components/WelcomeScreen"
 import CustomCursor from "./components/CustomCursor"
+import FallingStars from "./components/FallingStars"
 
 function App() {
   const [showWelcome, setShowWelcome] = useState(true)
+  const [isDark, setIsDark] = useState(() => {
+    const saved = localStorage.getItem("portfolio-theme");
+    return saved ? saved === "dark" : true;
+  });
 
   useEffect(() => {
-    // Enable sleek obsidian dark theme
-    document.documentElement.classList.add("dark");
-  }, []);
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add("dark");
+      localStorage.setItem("portfolio-theme", "dark");
+    } else {
+      root.classList.remove("dark");
+      localStorage.setItem("portfolio-theme", "light");
+    }
+  }, [isDark]);
 
   return (
-    <div className="min-h-screen bg-[#050507] text-zinc-100">
+    <div className="relative min-h-screen bg-[#fffaf5] text-[#1f1a17] transition-colors duration-300 dark:bg-[#050507] dark:text-zinc-100">
+      <FallingStars isDark={isDark} />
       <CustomCursor />
       {showWelcome && <WelcomeScreen onComplete={() => setShowWelcome(false)} />}
-      <Navbar />
+      <Navbar isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
       <Hero />
       <About />
       <Skills />
