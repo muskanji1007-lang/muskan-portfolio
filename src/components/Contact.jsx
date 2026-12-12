@@ -81,35 +81,35 @@ function Contact() {
   }
 
   return (
-    <section id="contact" className="bg-[#08090d] px-6 py-20">
+    <section id="contact" className="relative z-10 bg-[#f4e9df] px-6 py-20 transition-colors duration-300 dark:bg-transparent">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-400">
+        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#eedfd0] bg-[#fffaf5] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#b87572] dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">
           <span>Contact</span>
         </div>
 
-        <h2 className="mb-4 text-4xl font-semibold text-white">
+        <h2 className="mb-4 text-4xl font-semibold text-[#4b3621] dark:text-white">
           Let's work together
         </h2>
 
-        <div className="mb-10 h-px w-16 bg-gradient-to-r from-cyan-400 to-violet-400"></div>
+        <div className="mb-10 h-px w-16 bg-[#b87572] dark:bg-white/25"></div>
 
         <div className="grid gap-10 md:grid-cols-2">
           <div>
-            <h3 className="mb-4 text-2xl font-semibold text-white">
+            <h3 className="mb-4 text-2xl font-semibold text-[#4b3621] dark:text-white">
               Get in touch
             </h3>
 
-            <p className="leading-7 text-zinc-400">
+            <p className="leading-7 text-[#5f5147] dark:text-zinc-400">
               I am always open to learning new things, exploring creative ideas,
               collaborating on interesting web projects, and connecting with people who share an interest in technology.
               If you would like to know more about my work or chat about opportunities, feel free to reach out.
             </p>
-            <p className="mt-6 font-serif italic text-cyan-400">
+            <p className="mt-6 font-serif italic text-[#b87572] dark:text-zinc-300">
               Let's create something meaningful together ♡
             </p>
 
             {/* Clickable Social Cards */}
-            <div className="mt-8 space-y-3">
+            <div className="mt-8 space-y-3 text-[#5f5147] dark:text-zinc-400">
               {contactLinks.map((item) => (
                 <SpotlightCard
                   key={item.label}
@@ -117,17 +117,17 @@ function Contact() {
                   href={item.href}
                   target={item.external ? "_blank" : undefined}
                   rel={item.external ? "noreferrer" : undefined}
-                  className="group block p-3 hover:-translate-y-0.5 hover:shadow-[0_0_25px_rgba(56,189,248,0.12)]"
+                  className="group block border-transparent bg-transparent p-2.5 hover:border-[#eedfd0] hover:bg-[#fffaf5] hover:shadow-sm dark:border-white/10 dark:bg-[#0c0c0f]/90 dark:hover:bg-[#111115] dark:hover:shadow-black/50"
                 >
                   <div className="flex items-center gap-3.5">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-cyan-400 transition-all duration-300 group-hover:scale-105 group-hover:border-cyan-400/50 group-hover:bg-cyan-500/20 group-hover:text-cyan-300">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#eedfd0]/80 bg-[#fffaf5] text-[#b87572] shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:border-[#b87572] group-hover:bg-[#b87572] group-hover:text-white dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-200 dark:group-hover:border-white/30 dark:group-hover:bg-white dark:group-hover:text-black">
                       {item.icon}
                     </div>
                     <div>
-                      <span className="block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                      <span className="block text-xs font-semibold uppercase tracking-wider text-[#8b5e52] dark:text-zinc-400">
                         {item.label}
                       </span>
-                      <span className="font-medium text-white transition-colors group-hover:text-cyan-300">
+                      <span className="font-medium text-[#1f1a17] transition-colors group-hover:text-[#b87572] dark:text-white dark:group-hover:text-white">
                         {item.value}
                       </span>
                     </div>
@@ -137,13 +137,13 @@ function Contact() {
             </div>
           </div>
 
-          <SpotlightCard defaultSpotlight className="rounded-3xl p-6 shadow-2xl shadow-black/50">
+          <SpotlightCard className="rounded-3xl border-[#eedfd0]/70 bg-[#fffaf5] p-6 shadow-sm hover:shadow-md dark:bg-[#0c0c0f]/90 dark:shadow-black/60">
             <form onSubmit={handleSubmit}>
-              <h3 className="mb-5 text-2xl font-semibold text-white">
+              <h3 className="mb-5 text-2xl font-semibold text-[#4b3621] dark:text-white">
                 Send a message
               </h3>
               <div className="mb-4">
-                <label className="mb-2 block text-sm font-medium text-zinc-300">
+                <label className="mb-2 block text-sm font-medium text-[#4b3621] dark:text-zinc-300">
                   Name
                 </label>
 
@@ -152,11 +152,11 @@ function Contact() {
                   placeholder="Your Name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white placeholder-zinc-500 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20" />
+                  className="w-full rounded-xl border border-[#d8b8ad] bg-white px-4 py-3 text-[#1f1a17] outline-none transition focus:border-[#b87572] focus:ring-2 focus:ring-[#b87572]/20 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder-zinc-500 dark:focus:border-white/40 dark:focus:ring-white/10" />
               </div>
 
               <div className="mb-4">
-                <label className="mb-2 block text-sm font-medium text-zinc-300">
+                <label className="mb-2 block text-sm font-medium text-[#4b3621] dark:text-zinc-300">
                   Email
                 </label>
 
@@ -165,11 +165,11 @@ function Contact() {
                   placeholder="Your Email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white placeholder-zinc-500 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20" />
+                  className="w-full rounded-xl border border-[#d8b8ad] bg-white px-4 py-3 text-[#1f1a17] outline-none transition focus:border-[#b87572] focus:ring-2 focus:ring-[#b87572]/20 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder-zinc-500 dark:focus:border-white/40 dark:focus:ring-white/10" />
               </div>
 
               <div className="mb-4">
-                <label className="mb-2 block text-sm font-medium text-zinc-300">
+                <label className="mb-2 block text-sm font-medium text-[#4b3621] dark:text-zinc-300">
                   Message
                 </label>
 
@@ -178,12 +178,12 @@ function Contact() {
                   rows="5"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white placeholder-zinc-500 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20" />
+                  className="w-full rounded-xl border border-[#d8b8ad] bg-white px-4 py-3 text-[#1f1a17] outline-none transition focus:border-[#b87572] focus:ring-2 focus:ring-[#b87572]/20 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder-zinc-500 dark:focus:border-white/40 dark:focus:ring-white/10" />
               </div>
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-gradient-to-r from-cyan-500 to-sky-500 px-4 py-3 font-semibold text-slate-950 shadow-[0_0_25px_rgba(56,189,248,0.25)] transition-all hover:brightness-110 hover:shadow-[0_0_32px_rgba(56,189,248,0.4)] active:scale-98">
+                className="w-full rounded-xl bg-[#b87572] px-4 py-3 font-semibold text-white transition-all hover:bg-[#9f625f] hover:shadow-md active:scale-98 dark:bg-white dark:text-black dark:hover:bg-zinc-200">
                 Send Message
               </button>
 
@@ -191,8 +191,8 @@ function Contact() {
                 <p
                   className={`mt-4 rounded-xl p-3 text-center text-sm font-medium ${
                     statusType === "error"
-                      ? "border border-red-500/30 bg-red-500/10 text-red-300"
-                      : "border border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                      ? "border border-red-200 bg-red-50 text-red-600 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
+                      : "border border-green-200 bg-green-50 text-green-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300"
                   }`}>
                   {status}
                 </p>
