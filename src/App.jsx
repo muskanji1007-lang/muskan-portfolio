@@ -14,11 +14,15 @@ import FallingStars from "./components/FallingStars"
 function App() {
   const [showWelcome, setShowWelcome] = useState(true)
   const [isDark, setIsDark] = useState(() => {
-    const saved = localStorage.getItem("portfolio-theme-pref");
+    const saved = sessionStorage.getItem("portfolio-theme-session");
     return saved === "dark";
   });
 
   useEffect(() => {
+    // Clean up any legacy localStorage theme so fresh opens always start in light theme
+    localStorage.removeItem("portfolio-theme");
+    localStorage.removeItem("portfolio-theme-pref");
+
     const root = document.documentElement;
     if (isDark) {
       root.classList.add("dark");
@@ -30,7 +34,7 @@ function App() {
   const handleToggleTheme = () => {
     setIsDark((prev) => {
       const next = !prev;
-      localStorage.setItem("portfolio-theme-pref", next ? "dark" : "light");
+      sessionStorage.setItem("portfolio-theme-session", next ? "dark" : "light");
       return next;
     });
   };
