@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import SpotlightCard from "./SpotlightCard";
 
 export default function Skills() {
   const featuredSkills = [
@@ -21,26 +22,12 @@ export default function Skills() {
     { name: "Git & GitHub", desc: "Version Control, Branching & Team Workflows", tag: "Tools" },
   ];
 
-  // Infinite ticker items duplicated
-  const marqueeItems = [
-    "React.js",
-    "Next.js",
-    "JavaScript",
-    "Tailwind CSS",
-    "HTML5",
-    "CSS3",
-    "C++",
-    "Git",
-    "REST APIs",
-    "Responsive Design",
-  ];
-
   const [activeSkillIndex, setActiveSkillIndex] = useState(0);
   const [isAnimatingText, setIsAnimatingText] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
 
-  // Cycling central skill text (like in Screenshot 1)
+  // Cycling central skill text
   useEffect(() => {
     const interval = setInterval(() => {
       setIsAnimatingText(true);
@@ -76,77 +63,87 @@ export default function Skills() {
   }, []);
 
   return (
-    <section id="skills" ref={sectionRef} className="overflow-hidden bg-[#f8f3ed] px-6 py-20">
+    <section id="skills" ref={sectionRef} className="overflow-hidden bg-[#050507] px-6 py-20">
       <div className="mx-auto max-w-5xl">
 
         {/* Section Header */}
         <div className="text-center">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#eedfd0] bg-[#fffaf5] px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#b87572] shadow-sm">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-cyan-400">
             <span>SKILLS</span>
           </div>
 
-          <h2 className="mb-3 text-4xl font-semibold text-[#4b3621]">
+          <h2 className="mb-3 text-4xl font-semibold text-white">
             Technical Expertise
           </h2>
-          <div className="mx-auto mb-4 h-1 w-12 rounded-full bg-[#b87572]"></div>
-          <p className="mx-auto mb-10 max-w-xl text-sm leading-6 text-[#5f5147]">
+          <div className="mx-auto mb-4 h-1 w-12 rounded-full bg-gradient-to-r from-cyan-400 to-violet-400"></div>
+          <p className="mx-auto mb-10 max-w-xl text-sm leading-6 text-zinc-400">
             Technologies and frameworks I use to craft performant, responsive web interfaces.
           </p>
         </div>
 
-        {/* 1. HERO SPOTLIGHT CARD (Featured cycling skill - Reference Screenshot 1) */}
-        <div className="relative mb-12 flex min-h-[170px] flex-col items-center justify-center rounded-3xl border border-[#eedfd0] bg-[#fffaf5] p-8 text-center shadow-md">
-          <span className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#8b5e52]">
-            Core Competency
-          </span>
+        {/* 1. HERO SPOTLIGHT CARD */}
+        <SpotlightCard
+          defaultSpotlight
+          className="mb-12 flex min-h-[170px] flex-col items-center justify-center rounded-3xl p-8 text-center shadow-2xl shadow-black/50"
+        >
+          <div className="flex flex-col items-center justify-center">
+            <span className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+              Core Competency
+            </span>
 
-          <h3
-            className={`text-4xl font-extrabold text-[#1f1a17] transition-all duration-500 md:text-6xl ${
-              isAnimatingText
-                ? "scale-95 blur-sm opacity-0"
-                : "scale-100 blur-0 opacity-100"
-            }`}>
-            <span className="text-[#b87572]">{featuredSkills[activeSkillIndex]}</span>
-          </h3>
+            <h3
+              className={`text-4xl font-extrabold transition-all duration-500 md:text-6xl ${
+                isAnimatingText
+                  ? "scale-95 blur-sm opacity-0"
+                  : "scale-100 blur-0 opacity-100"
+              }`}>
+              <span className="bg-gradient-to-r from-cyan-300 via-sky-400 to-violet-400 bg-clip-text text-transparent">
+                {featuredSkills[activeSkillIndex]}
+              </span>
+            </h3>
 
-          <div className="mt-4 flex items-center gap-2">
-            {featuredSkills.map((_, i) => (
-              <span
-                key={i}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  i === activeSkillIndex ? "w-6 bg-[#b87572]" : "w-1.5 bg-[#eedfd0]"
-                }`}
-              />
-            ))}
+            <div className="mt-4 flex items-center gap-2">
+              {featuredSkills.map((_, i) => (
+                <span
+                  key={i}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    i === activeSkillIndex
+                      ? "w-6 bg-gradient-to-r from-cyan-400 to-violet-400"
+                      : "w-1.5 bg-white/15"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
-        </div>
+        </SpotlightCard>
 
-        {/* 2. DETAILED SKILL CARDS (Staggered Scroll Reveal) */}
+        {/* 2. DETAILED SKILL CARDS (Staggered Scroll Reveal + Spotlight Hover) */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skillCards.map((skill, index) => (
-            <div
+            <SpotlightCard
               key={skill.name}
               style={{
                 transitionDelay: `${index * 80}ms`,
               }}
-              className={`group rounded-2xl border border-[#eedfd0]/80 bg-[#fffaf5] p-5 text-left transition-all duration-700 ease-out hover:-translate-y-1.5 hover:border-[#b87572]/50 hover:shadow-lg ${
+              className={`group p-5 text-left duration-700 ease-out hover:-translate-y-1.5 hover:shadow-[0_0_25px_rgba(56,189,248,0.12)] ${
                 isVisible
                   ? "translate-y-0 opacity-100"
                   : "translate-y-8 opacity-0"
-              }`}>
+              }`}
+            >
               <div className="mb-2 flex items-center justify-between">
-                <span className="rounded-full bg-[#f4e9df] px-2.5 py-0.5 text-[11px] font-semibold text-[#8b5e52]">
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-semibold text-cyan-300">
                   {skill.tag}
                 </span>
-                <span className="h-2 w-2 rounded-full bg-[#b87572]/40 transition-colors group-hover:bg-[#b87572]" />
+                <span className="h-2 w-2 rounded-full bg-cyan-400/40 transition-colors group-hover:bg-cyan-400 group-hover:shadow-[0_0_8px_rgba(56,189,248,0.8)]" />
               </div>
-              <h4 className="text-lg font-bold text-[#1f1a17] transition-colors group-hover:text-[#b87572]">
+              <h4 className="text-lg font-bold text-white transition-colors group-hover:text-cyan-300">
                 {skill.name}
               </h4>
-              <p className="mt-1 text-xs leading-5 text-[#5f5147]">
+              <p className="mt-1 text-xs leading-5 text-zinc-400">
                 {skill.desc}
               </p>
-            </div>
+            </SpotlightCard>
           ))}
         </div>
 
