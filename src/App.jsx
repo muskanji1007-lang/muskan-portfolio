@@ -14,13 +14,12 @@ function App() {
   const [showWelcome, setShowWelcome] = useState(true)
 
   useEffect(() => {
-    // Ensure clean light beige theme
-    document.documentElement.classList.remove("dark");
-    localStorage.removeItem("portfolio-theme");
+    // Enable sleek obsidian dark theme
+    document.documentElement.classList.add("dark");
   }, []);
 
   return (
-    <>
+    <div className="min-h-screen bg-[#050507] text-zinc-100">
       <CustomCursor />
       {showWelcome && <WelcomeScreen onComplete={() => setShowWelcome(false)} />}
       <Navbar />
@@ -31,7 +30,7 @@ function App() {
       <TechTicker />
       <Contact />
       <Footer />
-    </>
+    </div>
   )
 }
 
