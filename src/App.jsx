@@ -14,27 +14,33 @@ import FallingStars from "./components/FallingStars"
 function App() {
   const [showWelcome, setShowWelcome] = useState(true)
   const [isDark, setIsDark] = useState(() => {
-    const saved = localStorage.getItem("portfolio-theme");
-    return saved ? saved === "dark" : true;
+    const saved = localStorage.getItem("portfolio-theme-pref");
+    return saved === "dark";
   });
 
   useEffect(() => {
     const root = document.documentElement;
     if (isDark) {
       root.classList.add("dark");
-      localStorage.setItem("portfolio-theme", "dark");
     } else {
       root.classList.remove("dark");
-      localStorage.setItem("portfolio-theme", "light");
     }
   }, [isDark]);
+
+  const handleToggleTheme = () => {
+    setIsDark((prev) => {
+      const next = !prev;
+      localStorage.setItem("portfolio-theme-pref", next ? "dark" : "light");
+      return next;
+    });
+  };
 
   return (
     <div className="relative min-h-screen bg-[#fffaf5] text-[#1f1a17] transition-colors duration-300 dark:bg-[#050507] dark:text-zinc-100">
       <FallingStars isDark={isDark} />
       <CustomCursor />
       {showWelcome && <WelcomeScreen onComplete={() => setShowWelcome(false)} />}
-      <Navbar isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
+      <Navbar isDark={isDark} onToggleTheme={handleToggleTheme} />
       <Hero />
       <About />
       <Skills />
