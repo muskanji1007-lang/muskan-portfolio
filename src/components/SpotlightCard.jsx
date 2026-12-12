@@ -1,13 +1,13 @@
 import { useRef } from "react";
 
 /**
- * Dark-themed card container with a smooth cursor-tracking cyan/violet radial spotlight glow.
+ * Dual-theme card container with warm beige styling in light mode
+ * and sleek black-shade styling with subtle cursor spotlight in dark mode.
  */
 export default function SpotlightCard({
   as = "div",
   className = "",
   children,
-  defaultSpotlight = false,
   ...props
 }) {
   const cardRef = useRef(null);
@@ -27,12 +27,10 @@ export default function SpotlightCard({
     <Component
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      className={`spotlight-card relative overflow-hidden rounded-2xl border border-white/10 bg-[#0b0c10] transition-all duration-300 hover:border-cyan-400/35 ${
-        defaultSpotlight ? "spotlight-card-ambient" : ""
-      } ${className}`}
+      className={`spotlight-card relative overflow-hidden rounded-2xl border border-[#eedfd0]/80 bg-[#f4e9df] transition-all duration-300 dark:border-white/10 dark:bg-[#0c0c0f]/90 dark:backdrop-blur-sm dark:hover:border-white/25 ${className}`}
       {...props}
     >
-      <div className="spotlight-glow pointer-events-none absolute inset-0 z-0 transition-opacity duration-500" />
+      <div className="spotlight-glow pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-500" />
       <div className="relative z-10 h-full">{children}</div>
     </Component>
   );
