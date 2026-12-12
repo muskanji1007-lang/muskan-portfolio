@@ -2,8 +2,12 @@ import profileImage from '../assets/profile.jpg'
 
 export default function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden bg-[#f8f3ed] px-6 pt-28 pb-20 text-left md:pt-36 md:pb-24">
-      <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-12 md:flex-row">
+    <section id="home" className="relative overflow-hidden bg-[#050507] px-6 pt-28 pb-20 text-left md:pt-36 md:pb-24">
+      {/* Subtle Ambient Cyan / Violet Background Glow */}
+      <div className="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-cyan-500/10 blur-[120px]" />
+      <div className="pointer-events-none absolute right-1/4 bottom-0 h-80 w-80 rounded-full bg-violet-500/10 blur-[120px]" />
+
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-12 md:flex-row">
 
         <div className="w-full md:w-1/2">
           {/* CCC AKGEC Badge - Clickable to open https://www.cccakgec.com */}
@@ -12,23 +16,26 @@ export default function Hero() {
             target="_blank"
             rel="noreferrer"
             title="Visit Cloud Computing Cell official website"
-            className="group mb-4 inline-flex items-center gap-2 rounded-full border border-[#eedfd0] bg-[#fffaf5] px-4 py-1.5 text-xs font-semibold text-[#8b5e52] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#b87572] hover:bg-[#b87572] hover:text-white hover:shadow-md">
-            <span className="flex h-2 w-2 rounded-full bg-[#b87572] group-hover:bg-white" />
+            className="group mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold text-emerald-300 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-emerald-500/20 hover:shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+            <span className="flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
             <span>Member @ Cloud Computing Cell (CCC), AKGEC</span>
             <span className="opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100">↗</span>
           </a>
 
-          <p className="mb-1 text-lg font-medium text-[#8b5e52]">
+          <p className="mb-1 text-lg font-medium text-zinc-400">
             Hi, I'm
           </p>
-          <h1 className="mb-4 text-5xl font-semibold text-[#1f1a17] md:text-6xl">
-            Muskan <span className="text-[#b87572]">Gupta</span>
+          <h1 className="mb-4 text-5xl font-semibold tracking-tight text-white md:text-6xl">
+            Muskan{" "}
+            <span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 bg-clip-text text-transparent">
+              Gupta
+            </span>
           </h1>
 
-          <h2 className="mb-4 text-2xl font-medium text-[#8b5e52]">
-            Frontend Developer <span className="text-base text-[#b87572]">| Next.js & React</span>
+          <h2 className="mb-4 text-2xl font-medium text-zinc-300">
+            Frontend Developer <span className="text-base text-cyan-400">| Next.js & React</span>
           </h2>
-          <p className="mb-8 max-w-xl text-lg leading-8 text-[#5f5147]">
+          <p className="mb-8 max-w-xl text-lg leading-8 text-zinc-400">
             I'm a Computer Science and Engineering student (Data Science) at AKGEC,
             passionate about building engaging, user-friendly web applications and learning new technology.
           </p>
@@ -37,12 +44,12 @@ export default function Hero() {
           <div className="flex flex-wrap items-center gap-4">
             <a
               href="#projects"
-              className="inline-block rounded-full bg-[#2b2521] px-7 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-[#4b3621] hover:shadow-md active:scale-95">
+              className="inline-block rounded-full bg-gradient-to-r from-cyan-500 to-sky-500 px-7 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_25px_rgba(56,189,248,0.3)] transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_32px_rgba(56,189,248,0.45)] active:scale-95">
               View My Projects →
             </a>
             <a
               href="#contact"
-              className="inline-block rounded-full border border-[#4b3621] px-7 py-3 text-sm font-medium text-[#4b3621] transition-all duration-300 hover:bg-[#4b3621] hover:text-white hover:shadow-md active:scale-95">
+              className="inline-block rounded-full border border-white/15 bg-white/[0.04] px-7 py-3 text-sm font-medium text-zinc-200 transition-all duration-300 hover:border-cyan-400/50 hover:bg-white/10 hover:text-white active:scale-95">
               Get in Touch
             </a>
           </div>
@@ -53,12 +60,12 @@ export default function Hero() {
           <div className="swinging-photo-wrapper relative flex flex-col items-center">
             {/* Hanging Pin & Cord */}
             <div className="flex flex-col items-center">
-              <div className="h-3.5 w-3.5 rounded-full bg-[#8b5e52] shadow-sm ring-2 ring-[#e8ded3]" />
-              <div className="h-6 w-[2px] bg-gradient-to-b from-[#8b5e52] to-[#b87572]" />
+              <div className="h-3.5 w-3.5 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(56,189,248,0.8)] ring-2 ring-white/20" />
+              <div className="h-6 w-[2px] bg-gradient-to-b from-cyan-400 to-violet-400" />
             </div>
 
-            {/* Photo with soft warm frame & shadow */}
-            <div className="relative rounded-[32px] bg-[#fffaf5] p-2 shadow-xl shadow-[#4b3621]/10 transition-shadow duration-300 hover:shadow-2xl">
+            {/* Photo with dark obsidian glass frame & subtle glow */}
+            <div className="relative rounded-[32px] border border-white/15 bg-[#0b0c10] p-2 shadow-[0_0_50px_rgba(56,189,248,0.12)] transition-all duration-300 hover:border-cyan-400/40 hover:shadow-[0_0_60px_rgba(56,189,248,0.22)]">
               <img
                 src={profileImage}
                 alt="Muskan Gupta"
