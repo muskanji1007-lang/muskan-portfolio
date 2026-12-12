@@ -13,20 +13,22 @@ function Navbar() {
 
   return (
     <header className="fixed top-4 left-1/2 z-50 w-[94%] max-w-5xl -translate-x-1/2">
-      <nav className="flex items-center justify-between rounded-full border border-[#eedfd0]/90 bg-[#fffaf5]/85 px-6 py-2.5 shadow-lg shadow-[#4b3621]/5 backdrop-blur-md transition-all">
+      <nav className="flex items-center justify-between rounded-full border border-white/10 bg-[#0b0c10]/80 px-6 py-2.5 shadow-2xl shadow-black/60 backdrop-blur-xl transition-all">
         {/* Brand Logo */}
-        <a href="#home" className="flex items-center gap-2 text-xl font-bold tracking-tight text-[#1f1a17]">
-          <span className="flex h-2.5 w-2.5 rounded-full bg-[#b87572]" />
-          <span>Muskan <span className="text-[#b87572]">Gupta</span></span>
+        <a href="#home" className="flex items-center gap-2 text-xl font-bold tracking-tight text-white">
+          <span className="flex h-2.5 w-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(56,189,248,0.8)]" />
+          <span>
+            Muskan <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">Gupta</span>
+          </span>
         </a>
 
         {/* Desktop Nav Items */}
-        <div className="hidden items-center gap-1 rounded-full bg-[#f8f3ed]/80 p-1 border border-[#eedfd0]/50 md:flex">
+        <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1 md:flex">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="rounded-full px-4 py-1.5 text-xs font-semibold text-[#4b3621] transition-all hover:bg-[#fffaf5] hover:text-[#b87572] hover:shadow-xs">
+              className="rounded-full px-4 py-1.5 text-xs font-semibold text-zinc-400 transition-all hover:bg-white/10 hover:text-white">
               {link.label}
             </a>
           ))}
@@ -36,7 +38,7 @@ function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           <a
             href="#contact"
-            className="flex items-center gap-1.5 rounded-full bg-[#2b2521] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-all hover:bg-[#4b3621] hover:shadow-md active:scale-95">
+            className="flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-white/10 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:border-cyan-400/60 hover:bg-cyan-500/20 hover:shadow-[0_0_20px_rgba(56,189,248,0.25)] active:scale-95">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
             <span>Let's Talk ↗</span>
           </a>
@@ -46,27 +48,27 @@ function Navbar() {
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label="Toggle navigation menu"
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f4e9df] text-lg text-[#4b3621] transition hover:bg-[#eedfd0] md:hidden">
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-lg text-zinc-200 transition hover:bg-white/10 md:hidden">
           {isMenuOpen ? "✕" : "☰"}
         </button>
       </nav>
 
       {/* Mobile Dropdown Menu */}
       {isMenuOpen && (
-        <div className="mt-2 flex flex-col gap-2 rounded-2xl border border-[#eedfd0] bg-[#fffaf5]/95 p-4 shadow-xl backdrop-blur-md md:hidden">
+        <div className="mt-2 flex flex-col gap-2 rounded-2xl border border-white/10 bg-[#0b0c10]/95 p-4 shadow-2xl backdrop-blur-xl md:hidden">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
               onClick={() => setIsMenuOpen(false)}
-              className="rounded-xl px-4 py-2 text-sm font-semibold text-[#4b3621] transition hover:bg-[#f4e9df] hover:text-[#b87572]">
+              className="rounded-xl px-4 py-2 text-sm font-semibold text-zinc-300 transition hover:bg-white/10 hover:text-cyan-300">
               {link.label}
             </a>
           ))}
           <a
             href="#contact"
             onClick={() => setIsMenuOpen(false)}
-            className="mt-1 rounded-xl bg-[#2b2521] px-4 py-2.5 text-center text-xs font-semibold text-white">
+            className="mt-1 rounded-xl border border-cyan-400/30 bg-cyan-500/20 px-4 py-2.5 text-center text-xs font-semibold text-cyan-200">
             Let's Talk ↗
           </a>
         </div>
