@@ -30,15 +30,12 @@ function Footer() {
   ];
 
   return (
-    <footer className="border-t border-white/10 bg-[#050507] px-6 py-8 text-center">
-      <h2 className="text-xl font-semibold text-white">
-        Muskan{" "}
-        <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">
-          Gupta
-        </span>
+    <footer className="relative z-10 border-t border-[#eedfd0]/70 bg-[#fffaf5] px-6 py-8 text-center transition-colors duration-300 dark:border-white/10 dark:bg-[#050507]/85">
+      <h2 className="text-xl font-semibold text-[#1f1a17] dark:text-white">
+        Muskan <span className="text-[#b87572] dark:text-zinc-400">Gupta</span>
       </h2>
 
-      <p className="mt-1 text-sm text-zinc-400">
+      <p className="mt-1 text-sm text-[#4b3621] dark:text-zinc-400">
         Frontend Developer • Member @ Cloud Computing Cell (CCC), AKGEC
       </p>
 
@@ -51,13 +48,13 @@ function Footer() {
             target="_blank"
             rel="noreferrer"
             aria-label={social.name}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 transition hover:border-cyan-400/50 hover:bg-cyan-500/20 hover:text-cyan-300 hover:shadow-[0_0_15px_rgba(56,189,248,0.3)]">
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#eedfd0] bg-white text-[#4b3621] transition hover:border-[#b87572] hover:bg-[#b87572] hover:text-white dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:border-white/30 dark:hover:bg-white dark:hover:text-black">
             {social.icon}
           </a>
         ))}
       </div>
 
-      <p className="mt-4 text-xs text-zinc-500">
+      <p className="mt-4 text-xs text-[#8b5e52] dark:text-zinc-500">
         © 2026 Muskan Gupta. Designed & Built with care ♡
       </p>
     </footer>
