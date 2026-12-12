@@ -41,17 +41,17 @@ function Projects() {
   ]
 
   return (
-    <section id="projects" className="bg-[#08090d] px-6 py-20">
+    <section id="projects" className="relative z-10 bg-[#fffaf5] px-6 py-20 transition-colors duration-300 dark:bg-transparent">
       <div className="mx-auto max-w-5xl">
         <div className="text-center">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-400">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#eedfd0] bg-[#f8f3ed] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#b87572] dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">
             <span>Featured Works</span>
           </div>
-          <h2 className="mb-3 text-4xl font-semibold text-white">
+          <h2 className="mb-3 text-4xl font-semibold text-[#4b3621] dark:text-white">
             My Projects
           </h2>
-          <div className="mx-auto mb-4 h-1 w-12 rounded-full bg-gradient-to-r from-cyan-400 to-violet-400"></div>
-          <p className="mx-auto mb-12 max-w-2xl text-sm leading-6 text-zinc-400">
+          <div className="mx-auto mb-4 h-1 w-12 rounded-full bg-[#b87572] dark:bg-white/25"></div>
+          <p className="mx-auto mb-12 max-w-2xl text-sm leading-6 text-[#5f5147] dark:text-zinc-400">
             Here are some of the projects I've built. Each project helped me learn and grow in my development journey.
           </p>
         </div>
@@ -60,23 +60,23 @@ function Projects() {
           {projects.map((project) => (
             <SpotlightCard
               key={project.name}
-              className="group rounded-3xl p-6 shadow-xl shadow-black/40 hover:-translate-y-2 hover:shadow-[0_0_35px_rgba(56,189,248,0.15)]"
+              className="group rounded-3xl p-6 shadow-sm hover:-translate-y-2 hover:border-[#b87572]/40 hover:shadow-xl dark:shadow-black/50 dark:hover:bg-[#111115]"
             >
               <div className="flex h-full flex-col justify-between">
                 <div>
-                  <div className="relative mb-5 h-52 w-full overflow-hidden rounded-2xl border border-white/10 bg-[#050507]">
+                  <div className="relative mb-5 h-52 w-full overflow-hidden rounded-2xl bg-[#e6d6c7] shadow-inner dark:border dark:border-white/10 dark:bg-[#050507]">
                     <img
                       src={project.image}
                       alt={project.name}
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-30" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:from-black/45 dark:opacity-100" />
                   </div>
 
-                  <h3 className="mb-2 text-2xl font-bold text-white transition-colors group-hover:text-cyan-300">
+                  <h3 className="mb-2 text-2xl font-bold text-[#4b3621] transition-colors group-hover:text-[#b87572] dark:text-white dark:group-hover:text-white">
                     {project.name}
                   </h3>
 
-                  <p className="mb-4 text-sm leading-6 text-zinc-400">
+                  <p className="mb-4 text-sm leading-6 text-[#5f5147] dark:text-zinc-400">
                     {project.description}
                   </p>
 
@@ -85,7 +85,7 @@ function Projects() {
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-0.5 text-xs font-medium text-cyan-300">
+                        className="rounded-full border border-[#d8b8ad]/60 bg-[#fffaf5] px-3 py-0.5 text-xs font-medium text-[#8b5e52] dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">
                         {tag}
                       </span>
                     ))}
@@ -98,7 +98,7 @@ function Projects() {
                     href={project.live}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-sky-500 px-5 py-2 text-xs font-semibold text-slate-950 transition-all hover:brightness-110 hover:shadow-[0_0_20px_rgba(56,189,248,0.35)] active:scale-95">
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#2b2521] px-5 py-2 text-xs font-semibold text-white transition-all hover:bg-[#4b3621] hover:shadow-md active:scale-95 dark:bg-white dark:text-black dark:hover:bg-zinc-200">
                     <span>Live Demo</span>
                     <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
@@ -111,7 +111,7 @@ function Projects() {
                     href={project.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2 text-xs font-semibold text-zinc-200 transition-all hover:border-cyan-400/50 hover:bg-white/10 hover:text-white active:scale-95">
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#4b3621] bg-[#fffaf5] px-5 py-2 text-xs font-semibold text-[#4b3621] transition-all hover:bg-[#4b3621] hover:text-white hover:shadow-md active:scale-95 dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-200 dark:hover:border-white/35 dark:hover:bg-white/10 dark:hover:text-white">
                     <span>GitHub</span>
                     <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24">
                       <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
