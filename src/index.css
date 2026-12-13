@@ -30,7 +30,7 @@ html.dark body {
   }
 }
 
-/* Subtle soft radial spotlight on hover in dark mode */
+/* Cursor Spotlight Glow on hover in dark mode (cyan outer halo + purple core) */
 .spotlight-card {
   --spotlight-x: 50%;
   --spotlight-y: 50%;
@@ -39,10 +39,12 @@ html.dark body {
 html.dark .spotlight-card .spotlight-glow {
   background: radial-gradient(
     320px circle at var(--spotlight-x) var(--spotlight-y),
-    rgba(255, 255, 255, 0.08),
-    rgba(255, 255, 255, 0.02) 45%,
-    transparent 75%
+    rgba(168, 85, 247, 0.34) 0%,
+    rgba(56, 189, 248, 0.32) 34%,
+    rgba(14, 165, 233, 0.12) 58%,
+    transparent 76%
   );
+  filter: blur(18px);
 }
 
 html.dark .spotlight-card:hover .spotlight-glow {
