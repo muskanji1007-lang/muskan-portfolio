@@ -86,6 +86,18 @@ export default function CustomCursor() {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden">
+      {/* Subtle Dark Mode Cursor Spotlight Ambient Light */}
+      <div
+        style={{
+          left: `${position.x}px`,
+          top: `${position.y}px`,
+          transform: "translate(-50%, -50%)",
+          background:
+            "radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, rgba(56, 189, 248, 0.14) 40%, transparent 72%)",
+        }}
+        className="pointer-events-none fixed hidden h-44 w-44 rounded-full blur-xl transition-[left,top] duration-75 ease-out dark:block"
+      />
+
       {/* Trailing Dots */}
       {trail.map((dot, index) => {
         const factor = 1 - (index + 1) / (trail.length + 1);
@@ -99,7 +111,7 @@ export default function CustomCursor() {
               transform: `translate(-50%, -50%) scale(${factor * 0.8 + 0.2})`,
               transition: "transform 0.15s ease-out, opacity 0.2s ease-out",
             }}
-            className="pointer-events-none fixed h-2 w-2 rounded-full bg-[#b87572] dark:bg-zinc-300"
+            className="pointer-events-none fixed h-2 w-2 rounded-full bg-[#b87572] dark:bg-sky-400"
           />
         );
       })}
