@@ -75,10 +75,10 @@ export default function WelcomeScreen({ onComplete }) {
             I'm <span className="font-semibold text-[#1f1a17] dark:text-white">Muskan Gupta</span>
           </p>
           <a
-            href="https://www.cccakgec.com"
+            href="https://modified-ccc-website.vercel.app/Team"
             target="_blank"
             rel="noreferrer"
-            title="Visit Cloud Computing Cell official website"
+            title="Visit Cloud Computing Cell - AKGEC Team"
             className="group inline-flex items-center gap-2 rounded-full bg-[#f4e9df] px-4 py-1.5 text-xs font-medium text-[#8b5e52] transition hover:bg-[#eedfd0] hover:text-[#1f1a17] dark:border dark:border-white/10 dark:bg-[#0c0c0f] dark:text-zinc-300 dark:hover:border-white/25 dark:hover:text-white">
             <span>⚡ Member @ Cloud Computing Cell (CCC)</span>
             <span className="opacity-60 transition-opacity group-hover:opacity-100">↗</span>
