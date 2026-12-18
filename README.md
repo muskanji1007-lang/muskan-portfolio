@@ -54,7 +54,7 @@ Welcome to my personal developer portfolio! Designed with a warm latte & beige c
 - **🖼️ Hanging Polaroid Profile Card**: Smooth pendulum swinging animation (`±2.2°` ease-in-out continuous physics loop) complete with simulated hanging cord and anchor pin.
 - **🖱️ Sleek Custom Cursor**: Custom arrowhead desktop pointer with dynamic trailing motion dots (`• • • · ·`).
 - **🔄 Core Competency Spotlight**: Dynamic text morphing and blur cycling through key competencies paired with an infinite scrolling marquee ribbon.
-- **⚡ Society Affiliation Card**: Dedicated interactive badge linking to [Cloud Computing Cell (CCC)](https://www.cccakgec.com) at AKGEC.
+- **⚡ Society Affiliation Card**: Dedicated interactive badge linking to [Cloud Computing Cell - AKGEC](https://modified-ccc-website.vercel.app/Team).
 - **📱 100% Responsive Design**: Carefully optimized for all viewports from mobile smartphones to ultrawide desktop monitors.
 - **📬 Interactive Contact Section**: Functional contact form with client-side field validation and one-click direct social links.
 
@@ -235,7 +235,7 @@ I'm always open to discussing frontend development, collaboration opportunities,
     <img src="https://img.shields.io/badge/Instagram-@__muskan__gupta__10-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" />
   </a>
   &nbsp;
-  <a href="https://www.cccakgec.com">
+  <a href="https://modified-ccc-website.vercel.app/Team">
     <img src="https://img.shields.io/badge/Society-Cloud%20Computing%20Cell-8b5e52?style=for-the-badge" alt="CCC AKGEC" />
   </a>
 </p>
