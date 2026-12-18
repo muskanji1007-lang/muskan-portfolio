@@ -25,7 +25,7 @@ function About() {
           <p className="mb-4 leading-7 text-[#5f5147] dark:text-zinc-400">
             I am currently contributing as a Frontend Developer at{" "}
             <a
-              href="https://www.cccakgec.com"
+              href="https://modified-ccc-website.vercel.app/Team"
               target="_blank"
               rel="noreferrer"
               className="font-semibold text-[#8b5e52] underline decoration-[#b87572]/40 underline-offset-4 transition hover:text-[#b87572] hover:decoration-[#b87572] dark:text-zinc-200 dark:decoration-white/30 dark:hover:text-white dark:hover:decoration-white">
@@ -51,16 +51,16 @@ function About() {
           {/* Card 1: Society / Role - Clickable */}
           <SpotlightCard
             as="a"
-            href="https://www.cccakgec.com"
+            href="https://modified-ccc-website.vercel.app/Team"
             target="_blank"
             rel="noreferrer"
-            title="Visit Cloud Computing Cell (CCC) website"
+            title="Visit Cloud Computing Cell - AKGEC Team"
             className="group block p-5 shadow-sm hover:-translate-y-1.5 hover:border-[#b87572] hover:bg-[#fffaf5] hover:shadow-lg dark:shadow-black/50 dark:hover:bg-[#111115]"
           >
             <div className="mb-2 flex items-center justify-between gap-2">
               <span className="text-xl">⚡</span>
               <span className="text-xs font-semibold text-[#b87572] opacity-0 transition-opacity group-hover:opacity-100 dark:rounded-full dark:border dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:px-2.5 dark:py-0.5 dark:text-[11px] dark:font-medium dark:text-emerald-400 dark:opacity-100">
-                cccakgec.com ↗
+                CCC Team ↗
               </span>
             </div>
             <h3 className="mb-1 text-base font-bold text-[#4b3621] transition-colors group-hover:text-[#b87572] dark:text-white dark:group-hover:text-white">
