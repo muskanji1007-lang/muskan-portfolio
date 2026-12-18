@@ -6,12 +6,12 @@ export default function Hero() {
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-12 md:flex-row">
 
         <div className="w-full md:w-1/2">
-          {/* CCC AKGEC Badge - Clickable to open https://www.cccakgec.com */}
+          {/* CCC AKGEC Badge - Clickable to open https://modified-ccc-website.vercel.app/Team */}
           <a
-            href="https://www.cccakgec.com"
+            href="https://modified-ccc-website.vercel.app/Team"
             target="_blank"
             rel="noreferrer"
-            title="Visit Cloud Computing Cell official website"
+            title="Visit Cloud Computing Cell - AKGEC Team"
             className="group mb-4 inline-flex items-center gap-2 rounded-full border border-[#eedfd0] bg-[#fffaf5] px-4 py-1.5 text-xs font-semibold text-[#8b5e52] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#b87572] hover:bg-[#b87572] hover:text-white hover:shadow-md dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-400 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300">
             <span className="flex h-2 w-2 rounded-full bg-[#b87572] group-hover:bg-white dark:bg-emerald-400 dark:group-hover:bg-emerald-300" />
             <span>Member @ Cloud Computing Cell (CCC), AKGEC</span>
